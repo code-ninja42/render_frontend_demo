@@ -1,13 +1,20 @@
 import { useState } from "react";
 import "./App.css";
 
+const API_URL = "https://render-demo1-j9th.onrender.com/predict";
+
 function App() {
   const [exp, setExp] = useState("");
   const [salary, setSalary] = useState("");
 
   const predictSalary = async () => {
+    if (exp === "") {
+      setSalary("Please enter experience");
+      return;
+    }
+
     try {
-      const response = await fetch("http://127.0.0.1:8000/predict", {
+      const response = await fetch(API_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
